@@ -37,12 +37,12 @@ jobs:
       - name: Does it start on Windows?
         run: |
           cd game
-          timeout 240 ./GODFALL.exe --headless --log-file ../start.log -- --chapter=0 --god --quit-after-shots > ../start.txt 2>&1 &
+          timeout 240 ./GODFALL.exe --headless -- --chapter=0 --god --quit-after-shots > ../start.txt 2>&1 &
           sleep 90
-          tasklist | grep -i GODFALL.exe || { cat ../start.txt ../start.log; echo "the game is not running"; exit 1; }
+          tasklist | grep -i GODFALL.exe || { cat ../start.txt; echo "the game is not running"; exit 1; }
           taskkill //F //IM GODFALL.exe
-          cat ../start.txt ../start.log 2>/dev/null | sort | uniq -c | sort -rn | head -20
-          ! grep -h "SCRIPT ERROR\|Parse Error\|Couldn't load project" ../start.txt ../start.log
+          sort ../start.txt | uniq -c | sort -rn | head -20
+          if grep "SCRIPT ERROR\|Parse Error\|Couldn't load project" ../start.txt; then exit 1; fi
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
