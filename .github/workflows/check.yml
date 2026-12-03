@@ -1,0 +1,44 @@
+# Plays the uploaded game data on a Linux machine with software rendering and keeps screenshots
+# on the "shots" branch, so a build can be looked at before it is published.
+name: Check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [release/data.sha256]
+permissions:
+  contents: write
+jobs:
+  play:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        chapter: [0, 1, 4, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the game data
+        run: |
+          git fetch -q --depth 1 origin upload
+          mkdir parts && git archive FETCH_HEAD | tar x -C parts
+          cat parts/part.* > game.7z && 7z x -y game.7z > /dev/null
+          sha256sum -c release/data.sha256
+      - name: Get Godot, software OpenGL and an Arabic font
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 fonts-noto-core libxcursor1 libxinerama1 libxi6 libxrandr2 > /dev/null
+          curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q g.zip && mv Godot_v4.3-stable_linux.x86_64 godot
+      - name: Play
+        run: |
+          mkdir -p run shots && cd run
+          timeout 1500 xvfb-run -s "-screen 0 960x540x24" ../godot --main-pack ../GODFALL.pck --rendering-driver opengl3 --audio-driver Dummy \
+            -- --chapter=${{ matrix.chapter }} --god --stage=1 --shots=150,300,450,600,800 --shotdir="$GITHUB_WORKSPACE/shots/c${{ matrix.chapter }}" --quit-after-shots > ../log.txt 2>&1 || echo "ended with $?"
+          grep -v "RID alloc\|never freed\|at: ~" ../log.txt | sort | uniq -c | sort -rn | head -40
+          cp ../log.txt ../shots/c${{ matrix.chapter }}/log.txt
+      - name: Keep the screenshots
+        run: |
+          mkdir out && cp -r shots/. out/ && cd out && git init -q && git add . \
+            && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm shots \
+            && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-${{ matrix.chapter }}

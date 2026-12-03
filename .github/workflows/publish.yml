@@ -1,0 +1,53 @@
+# Puts the uploaded game data together with Godot's Windows player, checks that the program
+# starts on Windows, and publishes GODFALL-Windows.zip as a release.
+name: Publish
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [release/version.txt]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the game data
+        run: |
+          git fetch -q --depth 1 origin upload
+          mkdir parts game && git archive FETCH_HEAD | tar x -C parts
+          cat parts/part.* > game.7z && 7z x -y -ogame game.7z > /dev/null && rm game.7z
+          (cd game && sha256sum -c ../release/data.sha256)
+      - name: Godot's Windows player, with the game's icon
+        run: |
+          curl -sL -o tpl.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+          7z e -y tpl.zip templates/windows_release_x86_64.exe > /dev/null && rm tpl.zip
+          mv windows_release_x86_64.exe game/GODFALL.exe
+          curl -sL -o rcedit.exe https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe
+          magick -background none icon.svg -define icon:auto-resize=256,128,64,48,32,16 icon.ico
+          ./rcedit.exe game/GODFALL.exe --set-icon icon.ico --set-version-string ProductName "GODFALL: THE LAST TITAN" --set-version-string FileDescription "GODFALL: THE LAST TITAN"
+          cp CREDITS.md game/CREDITS.txt
+          curl -sL -o game/GODOT_LICENSE.txt https://raw.githubusercontent.com/godotengine/godot/4.3-stable/COPYRIGHT.txt
+          ls -la game
+      - name: Does it start on Windows?
+        run: |
+          cd game
+          timeout 240 ./GODFALL.exe --headless --log-file ../start.log -- --chapter=0 --god --quit-after-shots > ../start.txt 2>&1 &
+          sleep 90
+          tasklist | grep -i GODFALL.exe || { cat ../start.txt ../start.log; echo "the game is not running"; exit 1; }
+          taskkill //F //IM GODFALL.exe
+          cat ../start.txt ../start.log 2>/dev/null | sort | uniq -c | sort -rn | head -20
+          ! grep -h "SCRIPT ERROR\|Parse Error\|Couldn't load project" ../start.txt ../start.log
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(tr -d '\r\n' < release/version.txt)
+          (cd game && 7z a -tzip -mx=6 ../GODFALL-Windows.zip . > /dev/null)
+          ls -la GODFALL-Windows.zip && sha256sum GODFALL-Windows.zip
+          gh release create "v$V" GODFALL-Windows.zip --title "GODFALL: THE LAST TITAN $V" --notes-file release/notes.md
