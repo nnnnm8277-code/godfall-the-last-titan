@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+     at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1435)
+     GDScript backtrace (most recent call first):
+         [0] apply_graphics (res://scripts/systems/game_state.gd:525)
+         [1] _ready (res://scripts/systems/game_state.gd:101)
+ERROR: Condition "!is_inside_tree()" is true.
+   at: grab_focus (scene/gui/control.cpp:3001)
+WARNING: Depth of field blur is only available when using the Forward+ or Mobile renderer.
+     at: camera_attributes_set_dof_blur (servers/rendering/storage/camera_attributes_storage.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] _apply_quality (res://scripts/levels/level.gd:544)
+         [1] _ready (res://scripts/levels/level.gd:91)
+         [2] _ready (res://scripts/levels/chapter_1.gd:20)
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/gl0/shot_240.0.png fps=2.0
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/gl0/shot_480.0.png fps=1.0
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/gl0/shot_720.0.png fps=1.0
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/gl0/shot_1000.0.png fps=1.0
