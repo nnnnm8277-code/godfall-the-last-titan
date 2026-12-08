@@ -16,13 +16,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: v0, chapter: 0, shots: "300,360,420,480,540", views: "0,20,-150,0,35,-398/0,25,-200,395,135,-470/0,26,-117,-500,40,-277/0,26,-117,500,40,-237/0,3,-60,0,20,-400"}
-          - {name: v3, chapter: 3, shots: "300,360,420,480,540", views: "0,20,-200,-385,170,-420/0,26,-125,-500,40,-285/0,26,-125,500,40,-245/0,26,20,0,30,-880/0,3,-100,-385,160,-420"}
-          - {name: v4, chapter: 4, shots: "300,360,420,480,540", views: "0,20,-300,-170,150,-700/0,30,-420,-262,400,-900/0,26,-187,-500,40,-347/0,26,-187,500,40,-307/0,3,-200,-150,120,-650"}
-          - {name: v5, chapter: 5, shots: "300,360,420,480,540", views: "0,10,-150,0,50,-345/0,15,-200,185,55,-345/0,26,-100,-500,40,-260/0,26,-100,500,40,-220/0,3,-100,-185,50,-345"}
-          - {name: v7, chapter: 7, shots: "300,360,420,480,540", views: "0,10,-120,0,30,-335/0,15,-150,-200,30,-335/0,26,-82,-500,40,-242/0,26,-82,500,40,-202/0,3,-60,0,25,-335"}
-          - {name: v9, chapter: 9, shots: "300,360,420,480,540", views: "0,15,-150,-430,80,-330/0,26,-150,-500,40,-310/0,26,-150,500,40,-270/0,30,5,0,30,-905/0,3,-120,-430,70,-330"}
-          - {name: c1, chapter: 1, shots: "240,300,330,360", views: "-"}
+          - {name: v0, chapter: 0, shots: "300,360,420,480,540", extra: "", views: "0,20,-150,0,35,-398/0,25,-200,395,135,-470/0,26,-117,-500,40,-277/0,26,-117,500,40,-237/0,3,-60,0,20,-400"}
+          - {name: v4, chapter: 4, shots: "300,360,420,480,540", extra: "", views: "0,20,-300,-170,150,-700/0,30,-420,-262,400,-900/0,26,-187,-500,40,-347/0,26,-187,500,40,-307/0,3,-200,-150,120,-650"}
+          - {name: v7, chapter: 7, shots: "300,360,420,480,540", extra: "", views: "0,10,-120,0,30,-335/0,15,-150,-200,30,-335/0,26,-82,-500,40,-242/0,26,-82,500,40,-202/0,3,-60,0,25,-335"}
+          - {name: v8, chapter: 8, shots: "300,360,420,480,540", extra: "", views: "0,12,-110,0,90,-560/0,14,-150,-140,140,-300/0,20,-100,-500,60,-260/0,20,-100,500,60,-220/0,4,-60,0,40,-400"}
+          - {name: b1, chapter: 1, shots: "300,360,420,480,540,600", extra: "--bot", views: "-"}
     steps:
       - uses: actions/checkout@v4
       - name: Join the game data
@@ -36,7 +34,7 @@ jobs:
         run: |
           mkdir -p run shots/${{ matrix.name }} && cd run
           timeout 1800 xvfb-run -s "-screen 0 1280x720x24" ../godot --main-pack ../GODFALL.pck --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy \
-            -- --quality=ultra --chapter=${{ matrix.chapter }} --god --stage=1 --views="${{ matrix.views }}" --shots=${{ matrix.shots }} --shotdir="$GITHUB_WORKSPACE/shots/${{ matrix.name }}" --quit-after-shots > ../log.txt 2>&1 || echo "ended with $?"
+            -- --quality=ultra --chapter=${{ matrix.chapter }} --god --stage=1 --views="${{ matrix.views }}" ${{ matrix.extra }} --shots=${{ matrix.shots }} --shotdir="$GITHUB_WORKSPACE/shots/${{ matrix.name }}" --quit-after-shots > ../log.txt 2>&1 || echo "ended with $?"
           grep -v "RID alloc\|never freed\|at: ~\|leaked" ../log.txt | sort | uniq -c | sort -rn | head -40
           cp ../log.txt ../shots/${{ matrix.name }}/log.txt
       - name: Keep the screenshots
