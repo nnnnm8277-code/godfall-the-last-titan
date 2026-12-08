@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Virtual Machine detected, switching to ANGLE.
+     at: DisplayServerMacOS (platform/macos/display_server_macos.mm:3837)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Apple) - ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Version 26.7.2 (Build 25G332))
+
+WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+     at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1435)
+     GDScript backtrace (most recent call first):
+         [0] apply_graphics (res://scripts/systems/game_state.gd:525)
+         [1] _ready (res://scripts/systems/game_state.gd:101)
+ERROR: Condition "!is_inside_tree()" is true.
+   at: grab_focus (scene/gui/control.cpp:3001)
+WARNING: Depth of field blur is only available when using the Forward+ or Mobile renderer.
+     at: camera_attributes_set_dof_blur (servers/rendering/storage/camera_attributes_storage.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] _apply_quality (res://scripts/levels/level.gd:544)
+         [1] _ready (res://scripts/levels/level.gd:91)
+         [2] _ready (res://scripts/levels/chapter_1.gd:20)
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_040.0.png fps=1.0
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_042.0.png fps=1.0
+1: 
+ERROR: CubemapFilterShaderGLES3: Program linking failed:
+FRAGMENT shader uniforms count exceeds MAX_FRAGMENT_UNIFORM_VECTORS(1024)
+
+   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:262)
+ERROR: Method/function failed.
+   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:464)
+WARNING: shader failed to compile, unable to bind shader.
+     at: _version_bind_shader (./drivers/gles3/shader_gles3.h:215)
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_044.0.png fps=1.0
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_046.0.png fps=1.0
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_060.0.png fps=18.0
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_062.0.png fps=16.0
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_064.0.png fps=15.0
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_090.0.png fps=10.0
+SHOT /Users/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/mac-gl0/shot_092.0.png fps=11.0
