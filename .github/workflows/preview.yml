@@ -14,11 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: fp0, chapter: 0, method: forward_plus, driver: vulkan}
-          - {name: fp1, chapter: 1, method: forward_plus, driver: vulkan}
-          - {name: fp4, chapter: 4, method: forward_plus, driver: vulkan}
-          - {name: fp8, chapter: 8, method: forward_plus, driver: vulkan}
-          - {name: gl0, chapter: 0, method: gl_compatibility, driver: opengl3}
+          - {name: mb0, chapter: 0, method: mobile, driver: vulkan}
+          - {name: mb1, chapter: 1, method: mobile, driver: vulkan}
+          - {name: mb4, chapter: 4, method: mobile, driver: vulkan}
+          - {name: mb8, chapter: 8, method: mobile, driver: vulkan}
     steps:
       - uses: actions/checkout@v4
       - name: Join the game data
