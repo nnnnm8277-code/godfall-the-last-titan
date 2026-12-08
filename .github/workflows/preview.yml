@@ -1,6 +1,7 @@
-# Temporary: plays the test build with Godot 4.7.2 on a Mac (Apple GPU, Metal) to see whether
-# the sculpted characters animate there, and compares with Vulkan (MoltenVK) and OpenGL.
-# Screenshots go to the preview-shots-* branches. Delete the preview branches afterwards.
+# Temporary: plays a test build with Godot 4.7.2 on software rendering (the Mobile renderer
+# the iPhone uses) and keeps screenshots on the preview-shots-* branches. The v* jobs stand
+# a bare camera at chosen places to look at the far land; c1 keeps the player's camera.
+# Delete the preview branches afterwards.
 name: Preview
 on:
   push:
@@ -8,36 +9,34 @@ on:
 permissions:
   contents: write
 jobs:
-  mac:
-    runs-on: macos-latest
-    timeout-minutes: 40
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {name: mac-metal0, chapter: 0, stage: 1, method: mobile, driver: metal}
-          - {name: mac-vk0, chapter: 0, stage: 1, method: mobile, driver: vulkan}
-          - {name: mac-gl0, chapter: 0, stage: 1, method: gl_compatibility, driver: opengl3}
-          - {name: mac-metal1, chapter: 1, stage: 2, method: mobile, driver: metal}
+          - {name: v0, chapter: 0, shots: "300,360,420,480,540", views: "0,20,-150,0,35,-398/0,25,-200,395,135,-470/0,26,-117,-500,40,-277/0,26,-117,500,40,-237/0,3,-60,0,20,-400"}
+          - {name: v3, chapter: 3, shots: "300,360,420,480,540", views: "0,20,-200,-385,170,-420/0,26,-125,-500,40,-285/0,26,-125,500,40,-245/0,26,20,0,30,-880/0,3,-100,-385,160,-420"}
+          - {name: v4, chapter: 4, shots: "300,360,420,480,540", views: "0,20,-300,-170,150,-700/0,30,-420,-262,400,-900/0,26,-187,-500,40,-347/0,26,-187,500,40,-307/0,3,-200,-150,120,-650"}
+          - {name: v5, chapter: 5, shots: "300,360,420,480,540", views: "0,10,-150,0,50,-345/0,15,-200,185,55,-345/0,26,-100,-500,40,-260/0,26,-100,500,40,-220/0,3,-100,-185,50,-345"}
+          - {name: v7, chapter: 7, shots: "300,360,420,480,540", views: "0,10,-120,0,30,-335/0,15,-150,-200,30,-335/0,26,-82,-500,40,-242/0,26,-82,500,40,-202/0,3,-60,0,25,-335"}
+          - {name: v9, chapter: 9, shots: "300,360,420,480,540", views: "0,15,-150,-430,80,-330/0,26,-150,-500,40,-310/0,26,-150,500,40,-270/0,30,5,0,30,-905/0,3,-120,-430,70,-330"}
+          - {name: c1, chapter: 1, shots: "240,300,330,360", views: "-"}
     steps:
       - uses: actions/checkout@v4
       - name: Join the game data
+        run: cat part.* > game.7z && 7z x -y game.7z > /dev/null && sha256sum -c data.sha256
+      - name: Godot 4.7.2, software Vulkan, an Arabic font
         run: |
-          cat part.* > game.7z && 7z x -y game.7z > /dev/null
-          shasum -a 256 -c data.sha256
-      - name: Godot 4.7.2 for macOS
-        run: |
-          curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_macos.universal.zip
-          unzip -q g.zip && ls
-          system_profiler SPDisplaysDataType | head -30
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri libglx-mesa0 fonts-noto-core libxcursor1 libxinerama1 libxi6 libxrandr2 > /dev/null
+          curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q g.zip && mv Godot_v4.7.2-stable_linux.x86_64 godot
       - name: Play
         run: |
           mkdir -p run shots/${{ matrix.name }} && cd run
-          ( ../Godot.app/Contents/MacOS/Godot --main-pack ../GODFALL.pck --rendering-method ${{ matrix.method }} --rendering-driver ${{ matrix.driver }} --audio-driver Dummy --resolution 960x540 \
-            -- --quality=ultra --chapter=${{ matrix.chapter }} --stage=${{ matrix.stage }} --god --shots=40,42,44,46,60,62,64,90,92 --shotdir="$GITHUB_WORKSPACE/shots/${{ matrix.name }}" --quit-after-shots > ../log.txt 2>&1 ) &
-          pid=$!
-          for i in $(seq 1 240); do sleep 5; kill -0 $pid 2>/dev/null || break; done
-          kill $pid 2>/dev/null || true
+          timeout 1800 xvfb-run -s "-screen 0 1280x720x24" ../godot --main-pack ../GODFALL.pck --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy \
+            -- --quality=ultra --chapter=${{ matrix.chapter }} --god --stage=1 --views="${{ matrix.views }}" --shots=${{ matrix.shots }} --shotdir="$GITHUB_WORKSPACE/shots/${{ matrix.name }}" --quit-after-shots > ../log.txt 2>&1 || echo "ended with $?"
           grep -v "RID alloc\|never freed\|at: ~\|leaked" ../log.txt | sort | uniq -c | sort -rn | head -40
           cp ../log.txt ../shots/${{ matrix.name }}/log.txt
       - name: Keep the screenshots
