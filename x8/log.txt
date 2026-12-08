@@ -1,0 +1,108 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.318 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+
+ERROR: Condition "!is_inside_tree()" is true.
+   at: grab_focus (scene/gui/control.cpp:3001)
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=3168.6ms cpu_phys=1.0ms draws=515 prims=3114k vram=954MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 77518153.96ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1270.8ms cpu_phys=1.2ms draws=516 prims=3114k vram=914MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1253851.39ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1250.0ms cpu_phys=1.6ms draws=509 prims=3114k vram=915MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1227833.01ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1255.3ms cpu_phys=1.1ms draws=512 prims=3114k vram=916MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1236426.68ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1255.2ms cpu_phys=0.9ms draws=501 prims=3113k vram=918MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1223574.83ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1264.3ms cpu_phys=1.0ms draws=493 prims=3113k vram=920MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1228138.75ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1238.4ms cpu_phys=0.9ms draws=492 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1235540.05ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1233.5ms cpu_phys=1.0ms draws=492 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1221436.83ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1225.9ms cpu_phys=1.3ms draws=480 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1226500.21ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1228.8ms cpu_phys=0.9ms draws=480 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1220150.89ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1237.6ms cpu_phys=0.8ms draws=480 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1221320.87ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1230.4ms cpu_phys=1.1ms draws=480 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1236236.97ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1235.9ms cpu_phys=0.8ms draws=480 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1227441.84ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1231.9ms cpu_phys=1.1ms draws=480 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1228273.58ms
+FPS avg=1.0 min=1 scale=1.00 gpu=0.0ms cpu_proc=1229.6ms cpu_phys=1.0ms draws=480 prims=3113k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 1226930.27ms
+FPS avg=1.2 min=1 scale=1.00 gpu=0.0ms cpu_proc=380.7ms cpu_phys=0.8ms draws=69 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 307930.69ms
+FPS avg=2.8 min=2 scale=1.00 gpu=0.0ms cpu_proc=358.8ms cpu_phys=0.7ms draws=69 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 304911.46ms
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/x8/shot_300.0.png fps=3.0
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=311.1ms cpu_phys=0.6ms draws=69 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 332196.35ms
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=333.9ms cpu_phys=0.7ms draws=69 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 306190.25ms
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=336.8ms cpu_phys=0.6ms draws=69 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 304673.99ms
+FPS avg=3.2 min=3 scale=1.00 gpu=0.0ms cpu_proc=336.5ms cpu_phys=0.6ms draws=70 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 306414.24ms
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=358.4ms cpu_phys=0.9ms draws=70 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 333004.46ms
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=365.1ms cpu_phys=0.6ms draws=26 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 304102.28ms
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=331.6ms cpu_phys=0.6ms draws=28 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 305053.83ms
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/x8/shot_330.0.png fps=3.0
+FPS avg=3.2 min=3 scale=1.00 gpu=0.0ms cpu_proc=394.5ms cpu_phys=0.6ms draws=28 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  (no gpu timestamps: 0)
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=333.5ms cpu_phys=0.5ms draws=28 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 328222.31ms
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=342.6ms cpu_phys=0.5ms draws=28 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 305239.93ms
+FPS avg=3.0 min=2 scale=1.00 gpu=0.0ms cpu_proc=335.7ms cpu_phys=0.5ms draws=28 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 305830.43ms
+FPS avg=2.8 min=2 scale=1.00 gpu=0.0ms cpu_proc=404.1ms cpu_phys=0.6ms draws=28 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 399195.23ms
+FPS avg=3.2 min=3 scale=1.00 gpu=0.0ms cpu_proc=417.5ms cpu_phys=0.6ms draws=28 prims=54k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 304985.81ms
+FPS avg=3.0 min=2 scale=1.00 gpu=0.0ms cpu_proc=311.5ms cpu_phys=0.6ms draws=25 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 246600.93ms
+FPS avg=4.0 min=4 scale=1.00 gpu=0.0ms cpu_proc=237.7ms cpu_phys=0.6ms draws=24 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 257761.90ms
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/x8/shot_360.0.png fps=4.0
+FPS avg=3.8 min=3 scale=1.00 gpu=0.0ms cpu_proc=260.8ms cpu_phys=0.9ms draws=24 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 231502.68ms
+FPS avg=4.0 min=4 scale=1.00 gpu=0.0ms cpu_proc=262.9ms cpu_phys=0.6ms draws=25 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 342490.81ms
+FPS avg=4.0 min=4 scale=1.00 gpu=0.0ms cpu_proc=237.3ms cpu_phys=0.5ms draws=24 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 232365.13ms
+FPS avg=4.0 min=4 scale=1.00 gpu=0.0ms cpu_proc=262.8ms cpu_phys=0.6ms draws=24 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 257251.39ms
+FPS avg=4.0 min=4 scale=1.00 gpu=0.0ms cpu_proc=264.4ms cpu_phys=0.7ms draws=25 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 232922.69ms
+FPS avg=4.0 min=4 scale=1.00 gpu=0.0ms cpu_proc=263.6ms cpu_phys=0.6ms draws=25 prims=22k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 231776.69ms
+FPS avg=3.7 min=3 scale=1.00 gpu=0.0ms cpu_proc=307.9ms cpu_phys=0.6ms draws=21 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 250641.79ms
+FPS avg=3.5 min=3 scale=1.00 gpu=0.0ms cpu_proc=295.3ms cpu_phys=0.7ms draws=20 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 252047.08ms
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/x8/shot_390.0.png fps=3.0
+FPS avg=3.5 min=3 scale=1.00 gpu=0.0ms cpu_proc=351.0ms cpu_phys=0.7ms draws=20 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 250582.96ms
+FPS avg=3.5 min=3 scale=1.00 gpu=0.0ms cpu_proc=299.8ms cpu_phys=0.6ms draws=21 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 251731.09ms
+FPS avg=3.5 min=3 scale=1.00 gpu=0.0ms cpu_proc=301.1ms cpu_phys=0.7ms draws=21 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 251370.50ms
+FPS avg=3.3 min=3 scale=1.00 gpu=0.0ms cpu_proc=301.6ms cpu_phys=0.7ms draws=20 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 251258.27ms
+FPS avg=3.7 min=3 scale=1.00 gpu=0.0ms cpu_proc=296.7ms cpu_phys=0.6ms draws=20 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 251659.86ms
+FPS avg=3.3 min=3 scale=1.00 gpu=0.0ms cpu_proc=300.1ms cpu_phys=0.7ms draws=20 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 250388.99ms
+FPS avg=3.5 min=3 scale=1.00 gpu=0.0ms cpu_proc=306.6ms cpu_phys=0.6ms draws=21 prims=19k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 249893.48ms
+FPS avg=3.3 min=3 scale=1.00 gpu=0.0ms cpu_proc=334.4ms cpu_phys=0.6ms draws=69 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 304591.16ms
+FPS avg=3.0 min=3 scale=1.00 gpu=0.0ms cpu_proc=311.3ms cpu_phys=0.6ms draws=70 prims=92k vram=919MB q=ultra res=(1280.0, 720.0)
+  GPU top: | vp_end_2095944040448 347041.30ms
+SHOT /home/runner/work/godfall-the-last-titan/godfall-the-last-titan/shots/x8/shot_420.0.png fps=3.0
